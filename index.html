@@ -10,9 +10,6 @@
     --pink: #E8547A;
     --pink-light: #FFE0EA;
     --pink-dark: #C03060;
-    --peach: #FF8C69;
-    --yellow: #FFD166;
-    --mint: #06D6A0;
     --bg: #FFF5F7;
     --card: #FFFFFF;
     --text: #2D2D2D;
@@ -21,364 +18,105 @@
     --radius: 20px;
     --radius-sm: 12px;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
 
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 0 0 80px;
-  }
+  .hero { background: linear-gradient(135deg, #E8547A 0%, #FF8C69 100%); padding: 2rem 1.25rem 3.5rem; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content:''; position:absolute; top:-40px; right:-40px; width:160px; height:160px; background:rgba(255,255,255,0.1); border-radius:50%; }
+  .hero::after  { content:''; position:absolute; bottom:-30px; left:-30px; width:120px; height:120px; background:rgba(255,255,255,0.08); border-radius:50%; }
+  .hero h1 { font-size:26px; font-weight:800; color:white; }
+  .hero p  { color:rgba(255,255,255,0.85); font-size:14px; margin-top:6px; font-weight:600; }
 
-  .hero {
-    background: linear-gradient(135deg, #E8547A 0%, #FF8C69 100%);
-    padding: 2rem 1.25rem 3.5rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 160px; height: 160px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 50%;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: -30px; left: -30px;
-    width: 120px; height: 120px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 50%;
-  }
-  .hero h1 {
-    font-size: 26px;
-    font-weight: 800;
-    color: white;
-    letter-spacing: -0.3px;
-  }
-  .hero p {
-    color: rgba(255,255,255,0.85);
-    font-size: 14px;
-    margin-top: 6px;
-    font-weight: 600;
-  }
+  .container { max-width:480px; margin:-1.5rem auto 0; padding:0 1rem; position:relative; z-index:10; }
 
-  .container {
-    max-width: 480px;
-    margin: -1.5rem auto 0;
-    padding: 0 1rem;
-    position: relative;
-    z-index: 10;
-  }
+  .tabs { display:flex; gap:8px; background:white; border-radius:var(--radius); padding:6px; box-shadow:0 4px 20px rgba(232,84,122,0.15); margin-bottom:1.25rem; }
+  .tab  { flex:1; padding:10px 4px; border:none; border-radius:14px; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; cursor:pointer; background:transparent; color:var(--text-muted); transition:all 0.2s; }
+  .tab.active { background:linear-gradient(135deg,#E8547A,#FF8C69); color:white; box-shadow:0 4px 12px rgba(232,84,122,0.35); }
 
-  .tabs {
-    display: flex;
-    gap: 8px;
-    background: white;
-    border-radius: var(--radius);
-    padding: 6px;
-    box-shadow: 0 4px 20px rgba(232,84,122,0.15);
-    margin-bottom: 1.25rem;
-  }
-  .tab {
-    flex: 1;
-    padding: 10px 6px;
-    border: none;
-    border-radius: 14px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    background: transparent;
-    color: var(--text-muted);
-    transition: all 0.2s;
-  }
-  .tab.active {
-    background: linear-gradient(135deg, #E8547A, #FF8C69);
-    color: white;
-    box-shadow: 0 4px 12px rgba(232,84,122,0.35);
-  }
+  .section { display:none; }
+  .section.active { display:block; }
 
-  .section { display: none; }
-  .section.active { display: block; }
+  /* SPIN */
+  .spin-card { background:var(--card); border-radius:var(--radius); padding:2rem 1.5rem 1.5rem; box-shadow:0 4px 20px rgba(232,84,122,0.1); text-align:center; margin-bottom:1rem; }
+  .wheel-wrap { position:relative; width:180px; height:180px; margin:0 auto 1.5rem; }
+  .wheel-ring { position:absolute; inset:0; border-radius:50%; border:4px solid var(--pink-light); animation:pulse-ring 2s ease-in-out infinite; }
+  @keyframes pulse-ring { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.05);opacity:1} }
+  .wheel-face { position:absolute; inset:8px; border-radius:50%; background:linear-gradient(135deg,#FFE0EA,#FFF5F7); display:flex; align-items:center; justify-content:center; font-size:64px; line-height:1; border:2px solid var(--border); }
+  .needle { position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent; border-top:18px solid var(--pink); z-index:5; filter:drop-shadow(0 2px 4px rgba(232,84,122,0.5)); }
 
-  /* === SPIN SECTION === */
-  .spin-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 2rem 1.5rem 1.5rem;
-    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
-    text-align: center;
-    margin-bottom: 1rem;
-  }
+  .result-reveal { display:none; background:linear-gradient(135deg,#FFF0F5,#FFF8F0); border:2px solid var(--pink-light); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem; }
+  .result-reveal.show { display:block; animation:pop-in 0.3s cubic-bezier(0.175,0.885,0.32,1.275); }
+  @keyframes pop-in { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+  .result-reveal .big-emoji { font-size:48px; display:block; margin-bottom:8px; }
+  .result-reveal .res-shop { font-size:22px; font-weight:800; color:var(--pink-dark); }
+  .result-reveal .res-cat  { font-size:13px; color:var(--text-muted); font-weight:600; margin-top:3px; }
 
-  .wheel-wrap {
-    position: relative;
-    width: 180px;
-    height: 180px;
-    margin: 0 auto 1.5rem;
-  }
-  .wheel-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 4px solid var(--pink-light);
-    animation: pulse-ring 2s ease-in-out infinite;
-  }
-  @keyframes pulse-ring {
-    0%, 100% { transform: scale(1); opacity: 0.6; }
-    50% { transform: scale(1.05); opacity: 1; }
-  }
-  .wheel-face {
-    position: absolute;
-    inset: 8px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #FFE0EA, #FFF5F7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 72px;
-    line-height: 1;
-    transition: transform 0.08s linear;
-    border: 2px solid var(--border);
-  }
-  .needle {
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 9px solid transparent;
-    border-right: 9px solid transparent;
-    border-top: 18px solid var(--pink);
-    z-index: 5;
-    filter: drop-shadow(0 2px 4px rgba(232,84,122,0.5));
-  }
+  .mode-row { display:flex; gap:8px; margin-bottom:1rem; }
+  .mode-btn { flex:1; padding:10px; border:2px solid var(--border); border-radius:var(--radius-sm); background:white; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; color:var(--text-muted); cursor:pointer; transition:all 0.15s; }
+  .mode-btn.active { border-color:var(--pink); color:var(--pink); background:var(--pink-light); }
 
-  .result-reveal {
-    display: none;
-    background: linear-gradient(135deg, #FFF0F5, #FFF8F0);
-    border: 2px solid var(--pink-light);
-    border-radius: var(--radius-sm);
-    padding: 1rem;
-    margin-bottom: 1.25rem;
-    animation: pop-in 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
-  }
-  .result-reveal.show { display: block; }
-  @keyframes pop-in {
-    from { opacity: 0; transform: scale(0.85); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .result-reveal .big-emoji { font-size: 48px; display: block; margin-bottom: 8px; }
-  .result-reveal .res-name { font-size: 22px; font-weight: 800; color: var(--pink-dark); }
-  .result-reveal .res-cat { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
+  .cat-select-wrap { display:none; margin-bottom:1rem; }
+  .cat-select-wrap.show { display:block; }
+  .section-label { font-size:12px; font-weight:700; color:var(--text-muted); letter-spacing:0.06em; text-transform:uppercase; display:block; margin-bottom:8px; }
+  .cat-pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .cat-pill { padding:8px 14px; border:2px solid var(--border); border-radius:30px; background:white; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; cursor:pointer; color:var(--text-muted); transition:all 0.15s; }
+  .cat-pill.selected { border-color:var(--pink); color:var(--pink); background:var(--pink-light); }
 
-  .spin-btn {
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, #E8547A, #FF8C69);
-    border: none;
-    border-radius: var(--radius-sm);
-    color: white;
-    font-family: 'Nunito', sans-serif;
-    font-size: 17px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.1s, box-shadow 0.1s;
-    box-shadow: 0 6px 20px rgba(232,84,122,0.35);
-    letter-spacing: 0.2px;
-  }
-  .spin-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,84,122,0.45); }
-  .spin-btn:active { transform: scale(0.97); }
-  .spin-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+  .spin-btn { width:100%; padding:16px; background:linear-gradient(135deg,#E8547A,#FF8C69); border:none; border-radius:var(--radius-sm); color:white; font-family:'Nunito',sans-serif; font-size:17px; font-weight:800; cursor:pointer; transition:transform 0.1s,box-shadow 0.1s; box-shadow:0 6px 20px rgba(232,84,122,0.35); }
+  .spin-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(232,84,122,0.45); }
+  .spin-btn:active { transform:scale(0.97); }
+  .spin-btn:disabled { opacity:0.6; cursor:default; transform:none; box-shadow:none; }
+  .save-btn { width:100%; margin-top:10px; padding:13px; background:white; border:2px solid var(--border); border-radius:var(--radius-sm); color:var(--pink); font-family:'Nunito',sans-serif; font-size:15px; font-weight:700; cursor:pointer; display:none; transition:all 0.15s; }
+  .save-btn.show { display:block; }
+  .save-btn:hover { background:var(--pink-light); border-color:var(--pink); }
 
-  .save-btn {
-    width: 100%;
-    margin-top: 10px;
-    padding: 13px;
-    background: white;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--pink);
-    font-family: 'Nunito', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    display: none;
-    transition: all 0.15s;
-  }
-  .save-btn.show { display: block; }
-  .save-btn:hover { background: var(--pink-light); border-color: var(--pink); }
+  /* LIST */
+  .card { background:var(--card); border-radius:var(--radius); padding:1.25rem; box-shadow:0 4px 20px rgba(232,84,122,0.1); margin-bottom:1rem; }
+  .badge { display:inline-block; background:var(--pink-light); color:var(--pink-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; margin-left:6px; }
 
-  /* === LIST SECTION === */
-  .add-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
-    margin-bottom: 1rem;
-  }
-  .add-card label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 10px;
-  }
-  .add-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .add-row input {
-    flex: 1;
-    padding: 11px 14px;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-family: 'Nunito', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    background: var(--bg);
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  .add-row input:focus { border-color: var(--pink); }
-  .add-row select {
-    padding: 11px 10px;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-family: 'Nunito', sans-serif;
-    font-size: 14px;
-    background: var(--bg);
-    color: var(--text);
-    outline: none;
-    cursor: pointer;
-  }
-  .add-row-btn {
-    padding: 11px 16px;
-    background: linear-gradient(135deg, #E8547A, #FF8C69);
-    border: none;
-    border-radius: var(--radius-sm);
-    color: white;
-    font-size: 20px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  .add-row-btn:hover { opacity: 0.85; }
+  .add-row { display:flex; gap:8px; }
+  .add-row input { padding:11px 12px; border:2px solid var(--border); border-radius:var(--radius-sm); font-family:'Nunito',sans-serif; font-size:14px; font-weight:600; color:var(--text); background:var(--bg); outline:none; transition:border-color 0.15s; flex:1; }
+  .add-row input:focus { border-color:var(--pink); }
+  .add-row-btn { padding:11px 16px; background:linear-gradient(135deg,#E8547A,#FF8C69); border:none; border-radius:var(--radius-sm); color:white; font-size:20px; cursor:pointer; }
+  .add-row-btn:hover { opacity:0.85; }
 
-  .foods-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
-  }
-  .foods-card label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 10px;
-  }
-  .food-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    margin-bottom: 8px;
-    transition: transform 0.1s;
-  }
-  .food-item:hover { transform: translateX(3px); }
-  .food-em { font-size: 24px; }
-  .food-info { flex: 1; }
-  .food-name { font-size: 14px; font-weight: 700; color: var(--text); }
-  .food-cat { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-  .food-del {
-    width: 28px; height: 28px;
-    border: none; background: var(--pink-light);
-    border-radius: 50%;
-    color: var(--pink);
-    font-size: 14px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: background 0.15s;
-    flex-shrink: 0;
-  }
-  .food-del:hover { background: #FFB8CC; }
+  .cat-block { margin-bottom:10px; border:2px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; }
+  .cat-header { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--pink-light); cursor:pointer; user-select:none; }
+  .cat-em { font-size:20px; }
+  .cat-name { flex:1; font-size:15px; font-weight:800; color:var(--pink-dark); }
+  .cat-count { font-size:12px; font-weight:700; color:var(--pink); margin-right:4px; }
+  .cat-del-btn { padding:3px 8px; background:white; border:1.5px solid var(--pink); border-radius:8px; color:var(--pink); font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .cat-del-btn:hover { background:var(--pink); color:white; }
+  .cat-arrow { font-size:12px; color:var(--text-muted); transition:transform 0.2s; }
+  .cat-arrow.open { transform:rotate(180deg); }
 
-  /* === HISTORY SECTION === */
-  .history-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
-  }
-  .history-card label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 10px;
-  }
-  .hist-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    margin-bottom: 8px;
-  }
-  .hist-em { font-size: 22px; }
-  .hist-info { flex: 1; }
-  .hist-name { font-size: 14px; font-weight: 700; color: var(--text); }
-  .hist-date { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-  .hist-del {
-    width: 28px; height: 28px;
-    border: none; background: var(--pink-light);
-    border-radius: 50%;
-    color: var(--pink);
-    font-size: 14px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: background 0.15s;
-    flex-shrink: 0;
-  }
-  .hist-del:hover { background: #FFB8CC; }
+  .cat-shops { display:none; padding:10px 12px; }
+  .cat-shops.open { display:block; }
 
-  .empty-state {
-    text-align: center;
-    padding: 2rem 1rem;
-    color: var(--text-muted);
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .empty-state .empty-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+  .shop-item { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; background:var(--bg); margin-bottom:6px; }
+  .shop-em { font-size:20px; }
+  .shop-name { flex:1; font-size:14px; font-weight:700; }
+  .shop-del { width:26px; height:26px; border:none; background:var(--pink-light); border-radius:50%; color:var(--pink); font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .shop-del:hover { background:#FFB8CC; }
 
-  .badge {
-    display: inline-block;
-    background: var(--pink-light);
-    color: var(--pink-dark);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-left: 6px;
-  }
+  .add-shop-row { display:flex; gap:6px; margin-top:8px; }
+  .add-shop-row input { padding:8px 10px; border:1.5px solid var(--border); border-radius:10px; font-family:'Nunito',sans-serif; font-size:13px; font-weight:600; color:var(--text); background:white; outline:none; flex:1; }
+  .add-shop-row input:focus { border-color:var(--pink); }
+  .emoji-input { flex:none !important; width:60px !important; }
+  .add-shop-btn { padding:8px 12px; background:var(--pink); border:none; border-radius:10px; color:white; font-size:16px; cursor:pointer; }
+  .add-shop-btn:hover { background:var(--pink-dark); }
+
+  /* HISTORY */
+  .hist-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:var(--radius-sm); background:var(--bg); margin-bottom:8px; }
+  .hist-em { font-size:22px; }
+  .hist-info { flex:1; }
+  .hist-shop { font-size:14px; font-weight:700; }
+  .hist-meta { font-size:12px; color:var(--text-muted); font-weight:600; margin-top:2px; }
+  .hist-del { width:28px; height:28px; border:none; background:var(--pink-light); border-radius:50%; color:var(--pink); font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .hist-del:hover { background:#FFB8CC; }
+
+  .empty-state { text-align:center; padding:2rem 1rem; color:var(--text-muted); font-size:14px; font-weight:600; }
+  .empty-icon { font-size:40px; display:block; margin-bottom:8px; }
 </style>
 </head>
 <body>
@@ -389,10 +127,9 @@
 </div>
 
 <div class="container">
-
   <div class="tabs">
     <button class="tab active" onclick="switchTab('spin')">🎡 轉轉盤</button>
-    <button class="tab" onclick="switchTab('list')">📋 食物清單</button>
+    <button class="tab" onclick="switchTab('list')">📋 清單管理</button>
     <button class="tab" onclick="switchTab('history')">📅 食過記錄</button>
   </div>
 
@@ -404,111 +141,154 @@
         <div class="wheel-face" id="wheel">🎲</div>
         <div class="needle"></div>
       </div>
-
       <div class="result-reveal" id="resultCard">
         <span class="big-emoji" id="resEmoji"></span>
-        <div class="res-name" id="resName"></div>
-        <div class="res-cat" id="resCat"></div>
+        <div class="res-shop" id="resShop"></div>
+        <div class="res-cat"  id="resCat"></div>
       </div>
-
       <button class="spin-btn" id="spinBtn" onclick="spin()">✨ 轉！今晚食咩？</button>
       <button class="save-btn" id="saveBtn" onclick="saveHistory()">📌 記低今晚食過</button>
+    </div>
+
+    <div class="card">
+      <span class="section-label">抽法</span>
+      <div class="mode-row">
+        <button class="mode-btn active" id="modeAll" onclick="setMode('all')">🎲 全部隨機</button>
+        <button class="mode-btn" id="modeCat" onclick="setMode('cat')">🗂️ 揀類別先</button>
+      </div>
+      <div class="cat-select-wrap" id="catSelectWrap">
+        <span class="section-label">揀想食咩類別</span>
+        <div class="cat-pills" id="catPills"></div>
+      </div>
     </div>
   </div>
 
   <!-- LIST -->
   <div class="section" id="tab-list">
-    <div class="add-card">
-      <label>加入新外賣選擇</label>
+    <div class="card">
+      <span class="section-label">新增類別</span>
       <div class="add-row">
-        <input type="text" id="newFood" placeholder="例：麥當勞、拉麵..." onkeydown="if(event.key==='Enter')addFood()" />
-        <select id="newCat">
-          <option value="🍔|快餐">🍔 快餐</option>
-          <option value="🍜|麵食">🍜 麵食</option>
-          <option value="🍕|西式">🍕 西式</option>
-          <option value="🍱|日式">🍱 日式</option>
-          <option value="🥘|中式">🥘 中式</option>
-          <option value="🌮|墨西哥">🌮 墨西哥</option>
-          <option value="🍗|炸雞">🍗 炸雞</option>
-          <option value="🍣|壽司">🍣 壽司</option>
-          <option value="🥗|健康">🥗 健康</option>
-          <option value="🍦|甜品">🍦 甜品</option>
-          <option value="🍛|印度">🍛 印度</option>
-          <option value="🥪|三文治">🥪 三文治</option>
-        </select>
-        <button class="add-row-btn" onclick="addFood()">+</button>
+        <input type="text" id="newCatEmoji" placeholder="😀" style="width:60px;flex:none;" maxlength="2" />
+        <input type="text" id="newCatName" placeholder="類別名稱，例：米線" onkeydown="if(event.key==='Enter')addCategory()" />
+        <button class="add-row-btn" onclick="addCategory()">+</button>
       </div>
     </div>
-    <div class="foods-card">
-      <label>我哋的外賣清單 <span class="badge" id="foodCount">0</span></label>
-      <div id="foodList"></div>
+    <div class="card">
+      <span class="section-label">外賣清單 <span class="badge" id="totalCount">0 間</span></span>
+      <div id="catList"></div>
     </div>
   </div>
 
   <!-- HISTORY -->
   <div class="section" id="tab-history">
-    <div class="history-card">
-      <label>食過記錄 <span class="badge" id="histCount">0</span></label>
+    <div class="card">
+      <span class="section-label">食過記錄 <span class="badge" id="histCount">0</span></span>
       <div id="histList"></div>
     </div>
   </div>
-
 </div>
 
 <script>
-const DEFAULT_FOODS = [
-  { name: '麥當勞', emoji: '🍔', cat: '快餐' },
-  { name: '肯德基', emoji: '🍗', cat: '炸雞' },
-  { name: '拉麵', emoji: '🍜', cat: '麵食' },
-  { name: '薄餅', emoji: '🍕', cat: '西式' },
-  { name: '日本料理', emoji: '🍱', cat: '日式' },
-  { name: '茶餐廳', emoji: '🥘', cat: '中式' },
-  { name: '壽司', emoji: '🍣', cat: '壽司' },
+const DEFAULT_CATS = [
+  { emoji: '🍗', name: '炸雞', shops: [
+    { emoji: '🍗', name: '薔紅' }
+  ]},
+  { emoji: '🍢', name: '點心', shops: [
+    { emoji: '🍢', name: '添好運' },
+    { emoji: '🍢', name: '東哥' },
+    { emoji: '🍢', name: '豪軒閣' }
+  ]},
+  { emoji: '🍜', name: '米線', shops: [
+    { emoji: '🍜', name: '譚仔' },
+    { emoji: '🍜', name: '雲貴軒' }
+  ]},
+  { emoji: '🥘', name: '小菜', shops: [
+    { emoji: '🥘', name: '大飯館' }
+  ]},
+  { emoji: '🍝', name: '粉麵', shops: [
+    { emoji: '🍝', name: '銘記' },
+    { emoji: '🍝', name: '牛氣沖天' }
+  ]}
 ];
 
-let foods = JSON.parse(localStorage.getItem('wl_foods') || 'null') || DEFAULT_FOODS;
-let history = JSON.parse(localStorage.getItem('wl_history') || '[]');
+let categories = JSON.parse(localStorage.getItem('wl_cats3') || 'null') || DEFAULT_CATS;
+let history    = JSON.parse(localStorage.getItem('wl_hist3') || '[]');
+let spinMode   = 'all';
+let selectedCats = [];
 let currentResult = null;
 let spinning = false;
+let openCats = new Set();
 
 function persist() {
-  localStorage.setItem('wl_foods', JSON.stringify(foods));
-  localStorage.setItem('wl_history', JSON.stringify(history));
+  localStorage.setItem('wl_cats3', JSON.stringify(categories));
+  localStorage.setItem('wl_hist3', JSON.stringify(history));
 }
 
 function switchTab(t) {
-  document.querySelectorAll('.tab').forEach((el, i) => {
-    el.classList.toggle('active', ['spin','list','history'][i] === t);
-  });
-  ['spin','list','history'].forEach(id => {
-    document.getElementById('tab-' + id).classList.toggle('active', id === t);
-  });
-  if (t === 'list') renderList();
+  document.querySelectorAll('.tab').forEach((el, i) =>
+    el.classList.toggle('active', ['spin','list','history'][i] === t));
+  ['spin','list','history'].forEach(id =>
+    document.getElementById('tab-' + id).classList.toggle('active', id === t));
+  if (t === 'list')    renderList();
   if (t === 'history') renderHistory();
+  if (t === 'spin')    renderCatPills();
+}
+
+function setMode(m) {
+  spinMode = m;
+  document.getElementById('modeAll').classList.toggle('active', m === 'all');
+  document.getElementById('modeCat').classList.toggle('active', m === 'cat');
+  document.getElementById('catSelectWrap').classList.toggle('show', m === 'cat');
+  if (m === 'cat') renderCatPills();
+}
+
+function renderCatPills() {
+  const el = document.getElementById('catPills');
+  if (!categories.length) {
+    el.innerHTML = '<span style="font-size:13px;color:var(--text-muted);font-weight:600;">未有類別，去清單管理加！</span>';
+    return;
+  }
+  el.innerHTML = categories.map((c, i) =>
+    `<button class="cat-pill${selectedCats.includes(i)?' selected':''}" onclick="toggleCatPill(${i})">${c.emoji} ${c.name}</button>`
+  ).join('');
+}
+
+function toggleCatPill(i) {
+  const idx = selectedCats.indexOf(i);
+  if (idx === -1) selectedCats.push(i); else selectedCats.splice(idx, 1);
+  renderCatPills();
+}
+
+function getPool() {
+  const src = (spinMode === 'cat' && selectedCats.length)
+    ? selectedCats.map(i => categories[i])
+    : categories;
+  const pool = [];
+  src.forEach(c => c.shops.forEach(s => pool.push({ shop: s.name, emoji: s.emoji, cat: c.name })));
+  return pool;
 }
 
 function spin() {
-  if (spinning || foods.length === 0) return;
+  if (spinning) return;
+  const pool = getPool();
+  if (!pool.length) { alert('未有店舖！請先喺清單管理加入類別同店舖。'); return; }
   spinning = true;
   const btn = document.getElementById('spinBtn');
   btn.disabled = true;
   document.getElementById('resultCard').classList.remove('show');
   document.getElementById('saveBtn').classList.remove('show');
 
-  const picked = foods[Math.floor(Math.random() * foods.length)];
-  const wheel = document.getElementById('wheel');
-  const emojis = foods.map(f => f.emoji);
-  let count = 0;
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  const wheel  = document.getElementById('wheel');
+  const emojis = [...new Set(pool.map(p => p.emoji))];
+  let count = 0, deg = 0;
   const total = 20 + Math.floor(Math.random() * 12);
-  let deg = 0;
 
   const tick = setInterval(() => {
     count++;
-    const speed = count < total * 0.55 ? 16 : count < total * 0.8 ? 10 : 5;
-    deg += speed;
+    deg += count < total * 0.55 ? 16 : count < total * 0.8 ? 10 : 5;
     wheel.style.transform = `rotate(${deg}deg)`;
     wheel.textContent = emojis[count % emojis.length];
-
     if (count >= total) {
       clearInterval(tick);
       spinning = false;
@@ -518,42 +298,104 @@ function spin() {
       btn.textContent = '🔄 再轉一次！';
       currentResult = picked;
       document.getElementById('resEmoji').textContent = picked.emoji;
-      document.getElementById('resName').textContent = picked.name;
-      document.getElementById('resCat').textContent = picked.cat;
+      document.getElementById('resShop').textContent  = picked.shop;
+      document.getElementById('resCat').textContent   = picked.cat;
       document.getElementById('resultCard').classList.add('show');
-      document.getElementById('saveBtn').classList.add('show');
-      document.getElementById('saveBtn').textContent = '📌 記低今晚食過';
-      document.getElementById('saveBtn').disabled = false;
+      const sb = document.getElementById('saveBtn');
+      sb.classList.add('show');
+      sb.textContent = '📌 記低今晚食過';
+      sb.disabled = false;
     }
   }, 80);
 }
 
 function saveHistory() {
   if (!currentResult) return;
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('zh-HK', { year: 'numeric', month: 'long', day: 'numeric' });
+  const dateStr = new Date().toLocaleDateString('zh-HK', { year:'numeric', month:'long', day:'numeric' });
   history.unshift({ ...currentResult, date: dateStr });
   if (history.length > 100) history.pop();
   persist();
-  const btn = document.getElementById('saveBtn');
-  btn.textContent = '✅ 已記低！';
-  btn.disabled = true;
+  const sb = document.getElementById('saveBtn');
+  sb.textContent = '✅ 已記低！';
+  sb.disabled = true;
 }
 
-function addFood() {
-  const name = document.getElementById('newFood').value.trim();
+function addCategory() {
+  const emoji = document.getElementById('newCatEmoji').value.trim() || '🍽️';
+  const name  = document.getElementById('newCatName').value.trim();
   if (!name) return;
-  const [emoji, cat] = document.getElementById('newCat').value.split('|');
-  foods.push({ name, emoji, cat });
+  categories.push({ emoji, name, shops: [] });
   persist();
-  document.getElementById('newFood').value = '';
+  document.getElementById('newCatEmoji').value = '';
+  document.getElementById('newCatName').value  = '';
   renderList();
 }
 
-function deleteFood(i) {
-  foods.splice(i, 1);
+function deleteCategory(ci) {
+  if (!confirm(`確定刪除「${categories[ci].name}」同所有店舖？`)) return;
+  categories.splice(ci, 1);
+  openCats = new Set([...openCats].map(i => i > ci ? i - 1 : i).filter(i => i !== ci));
+  selectedCats = selectedCats.filter(i => i !== ci).map(i => i > ci ? i - 1 : i);
   persist();
   renderList();
+}
+
+function toggleShops(ci) {
+  if (openCats.has(ci)) openCats.delete(ci); else openCats.add(ci);
+  renderList();
+}
+
+function addShop(ci) {
+  const emoji = document.getElementById(`sEmoji-${ci}`).value.trim() || '🏪';
+  const name  = document.getElementById(`sName-${ci}`).value.trim();
+  if (!name) return;
+  categories[ci].shops.push({ emoji, name });
+  openCats.add(ci);
+  persist();
+  renderList();
+}
+
+function deleteShop(ci, si) {
+  categories[ci].shops.splice(si, 1);
+  openCats.add(ci);
+  persist();
+  renderList();
+}
+
+function renderList() {
+  const total = categories.reduce((s, c) => s + c.shops.length, 0);
+  document.getElementById('totalCount').textContent = total + ' 間';
+  const el = document.getElementById('catList');
+  if (!categories.length) {
+    el.innerHTML = '<div class="empty-state"><span class="empty-icon">🗂️</span>未有類別，係上面加第一個！</div>';
+    return;
+  }
+  el.innerHTML = categories.map((c, ci) => {
+    const isOpen = openCats.has(ci);
+    return `
+    <div class="cat-block">
+      <div class="cat-header" onclick="toggleShops(${ci})">
+        <span class="cat-em">${c.emoji}</span>
+        <span class="cat-name">${c.name}</span>
+        <span class="cat-count">${c.shops.length} 間</span>
+        <button class="cat-del-btn" onclick="event.stopPropagation();deleteCategory(${ci})">刪除</button>
+        <span class="cat-arrow${isOpen?' open':''}">▼</span>
+      </div>
+      <div class="cat-shops${isOpen?' open':''}">
+        ${c.shops.length ? c.shops.map((s, si) => `
+          <div class="shop-item">
+            <span class="shop-em">${s.emoji}</span>
+            <span class="shop-name">${s.name}</span>
+            <button class="shop-del" onclick="deleteShop(${ci},${si})">✕</button>
+          </div>`).join('') : '<div style="font-size:13px;color:var(--text-muted);font-weight:600;padding:4px 0 8px;">未有店舖，加入第一間！</div>'}
+        <div class="add-shop-row">
+          <input type="text" id="sEmoji-${ci}" class="emoji-input" placeholder="😀" maxlength="2" />
+          <input type="text" id="sName-${ci}" placeholder="店舖名稱..." onkeydown="if(event.key==='Enter')addShop(${ci})" />
+          <button class="add-shop-btn" onclick="addShop(${ci})">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function deleteHistory(i) {
@@ -562,37 +404,19 @@ function deleteHistory(i) {
   renderHistory();
 }
 
-function renderList() {
-  const el = document.getElementById('foodList');
-  document.getElementById('foodCount').textContent = foods.length;
-  if (!foods.length) {
-    el.innerHTML = '<div class="empty-state"><span class="empty-icon">🍽️</span>未有食物，快加幾個！</div>';
-    return;
-  }
-  el.innerHTML = foods.map((f, i) => `
-    <div class="food-item">
-      <span class="food-em">${f.emoji}</span>
-      <div class="food-info">
-        <div class="food-name">${f.name}</div>
-        <div class="food-cat">${f.cat}</div>
-      </div>
-      <button class="food-del" onclick="deleteFood(${i})">✕</button>
-    </div>`).join('');
-}
-
 function renderHistory() {
-  const el = document.getElementById('histList');
   document.getElementById('histCount').textContent = history.length;
+  const el = document.getElementById('histList');
   if (!history.length) {
-    el.innerHTML = '<div class="empty-state"><span class="empty-icon">📅</span>未有記錄，去轉盤抽一個吧！</div>';
+    el.innerHTML = '<div class="empty-state"><span class="empty-icon">📅</span>未有記錄，去轉盤抽一個！</div>';
     return;
   }
   el.innerHTML = history.map((h, i) => `
     <div class="hist-item">
       <span class="hist-em">${h.emoji}</span>
       <div class="hist-info">
-        <div class="hist-name">${h.name}</div>
-        <div class="hist-date">${h.date}</div>
+        <div class="hist-shop">${h.shop}</div>
+        <div class="hist-meta">${h.cat} · ${h.date}</div>
       </div>
       <button class="hist-del" onclick="deleteHistory(${i})">✕</button>
     </div>`).join('');
