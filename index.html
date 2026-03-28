@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今晚食咩外賣？</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E8547A;
+    --pink-light: #FFE0EA;
+    --pink-dark: #C03060;
+    --peach: #FF8C69;
+    --yellow: #FFD166;
+    --mint: #06D6A0;
+    --bg: #FFF5F7;
+    --card: #FFFFFF;
+    --text: #2D2D2D;
+    --text-muted: #9B8FA0;
+    --border: #F0D6DE;
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #E8547A 0%, #FF8C69 100%);
+    padding: 2rem 1.25rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.3px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: -1.5rem auto 0;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 6px;
+    box-shadow: 0 4px 20px rgba(232,84,122,0.15);
+    margin-bottom: 1.25rem;
+  }
+  .tab {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, #E8547A, #FF8C69);
+    color: white;
+    box-shadow: 0 4px 12px rgba(232,84,122,0.35);
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* === SPIN SECTION === */
+  .spin-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .wheel-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 1.5rem;
+  }
+  .wheel-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid var(--pink-light);
+    animation: pulse-ring 2s ease-in-out infinite;
+  }
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  .wheel-face {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFE0EA, #FFF5F7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    line-height: 1;
+    transition: transform 0.08s linear;
+    border: 2px solid var(--border);
+  }
+  .needle {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 18px solid var(--pink);
+    z-index: 5;
+    filter: drop-shadow(0 2px 4px rgba(232,84,122,0.5));
+  }
+
+  .result-reveal {
+    display: none;
+    background: linear-gradient(135deg, #FFF0F5, #FFF8F0);
+    border: 2px solid var(--pink-light);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    animation: pop-in 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .result-reveal.show { display: block; }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .result-reveal .big-emoji { font-size: 48px; display: block; margin-bottom: 8px; }
+  .result-reveal .res-name { font-size: 22px; font-weight: 800; color: var(--pink-dark); }
+  .result-reveal .res-cat { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
+
+  .spin-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #E8547A, #FF8C69);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    box-shadow: 0 6px 20px rgba(232,84,122,0.35);
+    letter-spacing: 0.2px;
+  }
+  .spin-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,84,122,0.45); }
+  .spin-btn:active { transform: scale(0.97); }
+  .spin-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+  .save-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--pink);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    transition: all 0.15s;
+  }
+  .save-btn.show { display: block; }
+  .save-btn:hover { background: var(--pink-light); border-color: var(--pink); }
+
+  /* === LIST SECTION === */
+  .add-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
+    margin-bottom: 1rem;
+  }
+  .add-card label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .add-row input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .add-row input:focus { border-color: var(--pink); }
+  .add-row select {
+    padding: 11px 10px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+  .add-row-btn {
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #E8547A, #FF8C69);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .add-row-btn:hover { opacity: 0.85; }
+
+  .foods-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
+  }
+  .foods-card label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .food-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    margin-bottom: 8px;
+    transition: transform 0.1s;
+  }
+  .food-item:hover { transform: translateX(3px); }
+  .food-em { font-size: 24px; }
+  .food-info { flex: 1; }
+  .food-name { font-size: 14px; font-weight: 700; color: var(--text); }
+  .food-cat { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .food-del {
+    width: 28px; height: 28px;
+    border: none; background: var(--pink-light);
+    border-radius: 50%;
+    color: var(--pink);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .food-del:hover { background: #FFB8CC; }
+
+  /* === HISTORY SECTION === */
+  .history-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px rgba(232,84,122,0.1);
+  }
+  .history-card label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .hist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    margin-bottom: 8px;
+  }
+  .hist-em { font-size: 22px; }
+  .hist-info { flex: 1; }
+  .hist-name { font-size: 14px; font-weight: 700; color: var(--text); }
+  .hist-date { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .hist-del {
+    width: 28px; height: 28px;
+    border: none; background: var(--pink-light);
+    border-radius: 50%;
+    color: var(--pink);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .hist-del:hover { background: #FFB8CC; }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .empty-state .empty-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+
+  .badge {
+    display: inline-block;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🥡 今晚食咩外賣？</h1>
+  <p>同太太一齊決定，唔使再諗！</p>
+</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('spin')">🎡 轉轉盤</button>
+    <button class="tab" onclick="switchTab('list')">📋 食物清單</button>
+    <button class="tab" onclick="switchTab('history')">📅 食過記錄</button>
+  </div>
+
+  <!-- SPIN -->
+  <div class="section active" id="tab-spin">
+    <div class="spin-card">
+      <div class="wheel-wrap">
+        <div class="wheel-ring"></div>
+        <div class="wheel-face" id="wheel">🎲</div>
+        <div class="needle"></div>
+      </div>
+
+      <div class="result-reveal" id="resultCard">
+        <span class="big-emoji" id="resEmoji"></span>
+        <div class="res-name" id="resName"></div>
+        <div class="res-cat" id="resCat"></div>
+      </div>
+
+      <button class="spin-btn" id="spinBtn" onclick="spin()">✨ 轉！今晚食咩？</button>
+      <button class="save-btn" id="saveBtn" onclick="saveHistory()">📌 記低今晚食過</button>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="section" id="tab-list">
+    <div class="add-card">
+      <label>加入新外賣選擇</label>
+      <div class="add-row">
+        <input type="text" id="newFood" placeholder="例：麥當勞、拉麵..." onkeydown="if(event.key==='Enter')addFood()" />
+        <select id="newCat">
+          <option value="🍔|快餐">🍔 快餐</option>
+          <option value="🍜|麵食">🍜 麵食</option>
+          <option value="🍕|西式">🍕 西式</option>
+          <option value="🍱|日式">🍱 日式</option>
+          <option value="🥘|中式">🥘 中式</option>
+          <option value="🌮|墨西哥">🌮 墨西哥</option>
+          <option value="🍗|炸雞">🍗 炸雞</option>
+          <option value="🍣|壽司">🍣 壽司</option>
+          <option value="🥗|健康">🥗 健康</option>
+          <option value="🍦|甜品">🍦 甜品</option>
+          <option value="🍛|印度">🍛 印度</option>
+          <option value="🥪|三文治">🥪 三文治</option>
+        </select>
+        <button class="add-row-btn" onclick="addFood()">+</button>
+      </div>
+    </div>
+    <div class="foods-card">
+      <label>我哋的外賣清單 <span class="badge" id="foodCount">0</span></label>
+      <div id="foodList"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="section" id="tab-history">
+    <div class="history-card">
+      <label>食過記錄 <span class="badge" id="histCount">0</span></label>
+      <div id="histList"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DEFAULT_FOODS = [
+  { name: '麥當勞', emoji: '🍔', cat: '快餐' },
+  { name: '肯德基', emoji: '🍗', cat: '炸雞' },
+  { name: '拉麵', emoji: '🍜', cat: '麵食' },
+  { name: '薄餅', emoji: '🍕', cat: '西式' },
+  { name: '日本料理', emoji: '🍱', cat: '日式' },
+  { name: '茶餐廳', emoji: '🥘', cat: '中式' },
+  { name: '壽司', emoji: '🍣', cat: '壽司' },
+];
+
+let foods = JSON.parse(localStorage.getItem('wl_foods') || 'null') || DEFAULT_FOODS;
+let history = JSON.parse(localStorage.getItem('wl_history') || '[]');
+let currentResult = null;
+let spinning = false;
+
+function persist() {
+  localStorage.setItem('wl_foods', JSON.stringify(foods));
+  localStorage.setItem('wl_history', JSON.stringify(history));
+}
+
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((el, i) => {
+    el.classList.toggle('active', ['spin','list','history'][i] === t);
+  });
+  ['spin','list','history'].forEach(id => {
+    document.getElementById('tab-' + id).classList.toggle('active', id === t);
+  });
+  if (t === 'list') renderList();
+  if (t === 'history') renderHistory();
+}
+
+function spin() {
+  if (spinning || foods.length === 0) return;
+  spinning = true;
+  const btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('saveBtn').classList.remove('show');
+
+  const picked = foods[Math.floor(Math.random() * foods.length)];
+  const wheel = document.getElementById('wheel');
+  const emojis = foods.map(f => f.emoji);
+  let count = 0;
+  const total = 20 + Math.floor(Math.random() * 12);
+  let deg = 0;
+
+  const tick = setInterval(() => {
+    count++;
+    const speed = count < total * 0.55 ? 16 : count < total * 0.8 ? 10 : 5;
+    deg += speed;
+    wheel.style.transform = `rotate(${deg}deg)`;
+    wheel.textContent = emojis[count % emojis.length];
+
+    if (count >= total) {
+      clearInterval(tick);
+      spinning = false;
+      wheel.style.transform = '';
+      wheel.textContent = picked.emoji;
+      btn.disabled = false;
+      btn.textContent = '🔄 再轉一次！';
+      currentResult = picked;
+      document.getElementById('resEmoji').textContent = picked.emoji;
+      document.getElementById('resName').textContent = picked.name;
+      document.getElementById('resCat').textContent = picked.cat;
+      document.getElementById('resultCard').classList.add('show');
+      document.getElementById('saveBtn').classList.add('show');
+      document.getElementById('saveBtn').textContent = '📌 記低今晚食過';
+      document.getElementById('saveBtn').disabled = false;
+    }
+  }, 80);
+}
+
+function saveHistory() {
+  if (!currentResult) return;
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('zh-HK', { year: 'numeric', month: 'long', day: 'numeric' });
+  history.unshift({ ...currentResult, date: dateStr });
+  if (history.length > 100) history.pop();
+  persist();
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = '✅ 已記低！';
+  btn.disabled = true;
+}
+
+function addFood() {
+  const name = document.getElementById('newFood').value.trim();
+  if (!name) return;
+  const [emoji, cat] = document.getElementById('newCat').value.split('|');
+  foods.push({ name, emoji, cat });
+  persist();
+  document.getElementById('newFood').value = '';
+  renderList();
+}
+
+function deleteFood(i) {
+  foods.splice(i, 1);
+  persist();
+  renderList();
+}
+
+function deleteHistory(i) {
+  history.splice(i, 1);
+  persist();
+  renderHistory();
+}
+
+function renderList() {
+  const el = document.getElementById('foodList');
+  document.getElementById('foodCount').textContent = foods.length;
+  if (!foods.length) {
+    el.innerHTML = '<div class="empty-state"><span class="empty-icon">🍽️</span>未有食物，快加幾個！</div>';
+    return;
+  }
+  el.innerHTML = foods.map((f, i) => `
+    <div class="food-item">
+      <span class="food-em">${f.emoji}</span>
+      <div class="food-info">
+        <div class="food-name">${f.name}</div>
+        <div class="food-cat">${f.cat}</div>
+      </div>
+      <button class="food-del" onclick="deleteFood(${i})">✕</button>
+    </div>`).join('');
+}
+
+function renderHistory() {
+  const el = document.getElementById('histList');
+  document.getElementById('histCount').textContent = history.length;
+  if (!history.length) {
+    el.innerHTML = '<div class="empty-state"><span class="empty-icon">📅</span>未有記錄，去轉盤抽一個吧！</div>';
+    return;
+  }
+  el.innerHTML = history.map((h, i) => `
+    <div class="hist-item">
+      <span class="hist-em">${h.emoji}</span>
+      <div class="hist-info">
+        <div class="hist-name">${h.name}</div>
+        <div class="hist-date">${h.date}</div>
+      </div>
+      <button class="hist-del" onclick="deleteHistory(${i})">✕</button>
+    </div>`).join('');
+}
+
+renderList();
+renderHistory();
+</script>
+</body>
+</html>
